@@ -1,80 +1,384 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick Start
+description: Build your first BinaryDB application in minutes with this step-by-step guide.
 ---
 
-## Get started in three steps
+## Your First BinaryDB Application
 
-Get your documentation site running locally and make your first customization.
+This guide walks you through creating, loading, manipulating, and persisting data with BinaryDB. By the end, you'll understand the complete lifecycle of working with a BinaryDB database.
 
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
+<Steps>
+  <Step title="Import the Database class">
+    Start by importing the `Database` class from the `binarydb` package:
     
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
+    ```python
+    from binarydb.database import Database
+    ```
     
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
+    This is the main class you'll interact with. It provides all the methods for storing, retrieving, and managing your data.
+  </Step>
+  
+  <Step title="Create a database instance">
+    Create a database instance by specifying a file path:
     
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```python
+    db = Database("./data/mydb")
+    ```
+    
+    This creates a database that will be stored at `./data/mydb.pkl`. The `.pkl` extension is added automatically.
+    
+    <Note>
+      The database file won't be created until you call `commit()`. If the directory doesn't exist, you'll need to create it first:
+      
+      ```python
+      import os
+      os.makedirs("./data", exist_ok=True)
+      ```
+    </Note>
+  </Step>
+  
+  <Step title="Load existing data (if any)">
+    If a database file already exists at the path, load it:
+    
+    ```python
+    db.load()
+    ```
+    
+    This reads the database from disk and loads all records into memory. If the file doesn't exist, this method does nothing—your database will simply start empty.
+    
+    <Tip>
+      Always call `load()` before working with a database that might already contain data. Otherwise, you'll start with an empty database and overwrite existing data when you commit.
+    </Tip>
+  </Step>
+  
+  <Step title="Store data with set()">
+    Add records to your database using the `set()` method:
+    
+    ```python
+    # Store a dictionary
+    db.set("user:1", {"name": "Ana", "age": 30})
+    
+    # Store different data types
+    db.set("config", {"theme": "dark", "language": "en"})
+    db.set("counter", 42)
+    db.set("tags", ["python", "database", "tutorial"])
+    ```
+    
+    You can store any pickle-serializable Python object: dictionaries, lists, numbers, strings, custom objects, etc.
+    
+    **Expected output:**
+    ```
+    (No output - data is stored in memory)
+    ```
+  </Step>
+  
+  <Step title="Retrieve data with get()">
+    Fetch records by their key:
+    
+    ```python
+    user = db.get("user:1")
+    print(user)
+    # Output: {'name': 'Ana', 'age': 30}
+    
+    # Provide a default value if the key doesn't exist
+    theme = db.get("theme", default="light")
+    print(theme)
+    # Output: light
+    ```
+    
+    The `get()` method works just like dictionary access but with an optional default value.
+  </Step>
+  
+  <Step title="Update dictionary records">
+    For records that are dictionaries, use `update()` to modify specific fields:
+    
+    ```python
+    # Update specific fields
+    db.update("user:1", {"age": 31, "city": "Madrid"})
+    
+    # Check the result
+    print(db.get("user:1"))
+    # Output: {'name': 'Ana', 'age': 31, 'city': 'Madrid'}
+    ```
+    
+    <Warning>
+      The `update()` method only works with dictionary records. If you try to update a non-dictionary value, you'll get a `RecordTypeError`.
+    </Warning>
+  </Step>
+  
+  <Step title="Check existence and delete records">
+    Use `exists()` to check if a key is present, and `delete()` to remove records:
+    
+    ```python
+    # Check if a key exists
+    if db.exists("user:1"):
+        print("User 1 exists")
+    
+    # Delete a record
+    db.delete("counter")
+    
+    # Verify deletion
+    print(db.exists("counter"))
+    # Output: False
+    ```
+  </Step>
+  
+  <Step title="Persist changes with commit()">
+    Save all changes to disk:
+    
+    ```python
+    db.commit()
+    ```
+    
+    This writes the entire database to disk atomically using a temporary file, preventing corruption if the write fails.
+    
+    <Note>
+      Changes are only stored in memory until you call `commit()`. If your program crashes before committing, unsaved changes will be lost.
+    </Note>
+  </Step>
+  
+  <Step title="Close the database">
+    When you're done, close the database:
+    
+    ```python
+    db.close()
+    ```
+    
+    This commits any pending changes and marks the database as closed. After closing, you can't perform any more operations on this instance.
+  </Step>
+</Steps>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## Complete Example
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+Here's a complete program that demonstrates the full workflow:
 
-### Step 3: Go live
+```python
+import os
+from binarydb.database import Database
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+# Ensure the data directory exists
+os.makedirs("./data", exist_ok=True)
 
-## Next steps
+# Create and load the database
+db = Database("./data/mydb")
+db.load()
 
-Now that you have your docs running, explore these key features:
+# Add some data
+db.set("user:1", {"name": "Ana", "age": 30})
+db.set("user:2", {"name": "Carlos", "age": 25})
+db.set("app_config", {"version": "1.0", "debug": False})
+
+print(f"Database has {len(db)} records")
+# Output: Database has 3 records
+
+# Retrieve and display a user
+user = db.get("user:1")
+print(f"User 1: {user['name']}, age {user['age']}")
+# Output: User 1: Ana, age 30
+
+# Update a user
+db.update("user:1", {"age": 31, "city": "Madrid"})
+print(f"Updated user: {db.get('user:1')}")
+# Output: Updated user: {'name': 'Ana', 'age': 31, 'city': 'Madrid'}
+
+# List all keys
+all_data = db.all()
+print(f"All keys: {list(all_data.keys())}")
+# Output: All keys: ['user:1', 'user:2', 'app_config']
+
+# Save and close
+db.commit()
+db.close()
+
+print("Database saved successfully!")
+```
+
+## Working with Transactions
+
+Transactions let you group multiple operations together and roll them back if something goes wrong:
+
+```python
+from binarydb.database import Database
+
+db = Database("./data/mydb")
+db.load()
+
+# Begin a transaction
+db.begin()
+
+try:
+    # Make multiple changes
+    db.set("account:1", {"balance": 1000})
+    db.set("account:2", {"balance": 500})
+    
+    # Simulate a transfer
+    acc1 = db.get("account:1")
+    acc2 = db.get("account:2")
+    
+    transfer_amount = 100
+    
+    if acc1["balance"] >= transfer_amount:
+        db.update("account:1", {"balance": acc1["balance"] - transfer_amount})
+        db.update("account:2", {"balance": acc2["balance"] + transfer_amount})
+        
+        # Commit the transaction
+        db.end()
+        print("Transfer successful")
+    else:
+        # Rollback if insufficient funds
+        db.rollback()
+        print("Insufficient funds - transaction rolled back")
+        
+except Exception as e:
+    # Rollback on any error
+    db.rollback()
+    print(f"Error: {e} - transaction rolled back")
+
+db.close()
+```
+
+**Transaction methods:**
+- `begin()` - Start a transaction (creates a snapshot)
+- `rollback()` - Undo all changes since `begin()`
+- `end()` - Commit the transaction and persist to disk
+
+<Warning>
+  Transactions are in-memory only. If your program crashes during a transaction, changes are lost. Always use `end()` to persist transaction changes.
+</Warning>
+
+## Common Patterns
+
+### Context Manager Pattern
+
+Create a simple context manager for automatic cleanup:
+
+```python
+from contextlib import contextmanager
+
+@contextmanager
+def open_database(path):
+    db = Database(path)
+    db.load()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# Use it
+with open_database("./data/mydb") as db:
+    db.set("key", "value")
+    print(db.get("key"))
+# Database is automatically closed
+```
+
+### Namespacing Keys
+
+Use key prefixes to organize your data:
+
+```python
+# User records
+db.set("user:1", {...})
+db.set("user:2", {...})
+
+# Configuration
+db.set("config:app", {...})
+db.set("config:db", {...})
+
+# Sessions
+db.set("session:abc123", {...})
+
+# Get all users
+all_data = db.all()
+users = {k: v for k, v in all_data.items() if k.startswith("user:")}
+```
+
+### Checking Database State
+
+Use the built-in Python protocols:
+
+```python
+# Number of records
+print(len(db))
+
+# Check if key exists
+if "user:1" in db:
+    print("User 1 exists")
+
+# String representation
+print(db)
+# Output: <Database path='./data/mydb.pkl' entries=5 state=open>
+```
+
+## Error Handling
+
+BinaryDB provides specific exceptions for different error conditions:
+
+```python
+from binarydb.database import Database
+from binarydb.errors import (
+    DatabaseError,
+    DatabaseIOError,
+    DatabaseCorruptedError,
+    KeyValidationError,
+    RecordTypeError,
+    TransactionError
+)
+
+db = Database("./data/mydb")
+
+try:
+    db.load()
+    db.set("key", "value")
+    db.commit()
+except KeyValidationError:
+    print("Invalid key format")
+except RecordTypeError:
+    print("Cannot perform operation on this record type")
+except DatabaseIOError:
+    print("Failed to read/write database file")
+except DatabaseCorruptedError:
+    print("Database file is corrupted")
+except TransactionError:
+    print("Invalid transaction operation")
+except DatabaseError as e:
+    print(f"Database error: {e}")
+finally:
+    db.close()
+```
+
+## Best Practices
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Always call load()" icon="download">
+    Call `load()` before working with a database to ensure you have the latest data from disk.
+  </Card>
+  
+  <Card title="Commit regularly" icon="floppy-disk">
+    Call `commit()` after important changes to prevent data loss if your program crashes.
+  </Card>
+  
+  <Card title="Use transactions" icon="rotate">
+    Wrap related operations in transactions with `begin()` and `end()` for atomicity.
+  </Card>
+  
+  <Card title="Close when done" icon="xmark">
+    Always call `close()` when finished to ensure pending changes are saved.
+  </Card>
 </CardGroup>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  **Memory considerations:** All data is kept in memory. For large datasets, monitor your memory usage and consider alternative solutions if your data doesn't fit comfortably in RAM.
 </Note>
+
+## Next Steps
+
+Now that you understand the basics, explore more advanced features:
+
+- Learn about transaction handling in detail
+- Understand error handling and recovery
+- Explore the complete API reference
+- Check out real-world examples and patterns
+
+<Tip>
+  BinaryDB is great for configuration storage, caching, session management, and small data processing tasks. Experiment with it in your next project!
+</Tip>

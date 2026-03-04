@@ -1,97 +1,193 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: BinaryDB Documentation
+description: A simple in-memory key-value database with persistent binary storage using Python pickle
+mode: custom
 ---
 
-## Setting up
+<div className="relative bg-gradient-to-br from-[#2e2e2e] via-[#3a3a3a] to-[#4a4a4a] dark:from-[#1a1d27] dark:via-[#0f1117] dark:to-[#1a1d27] overflow-hidden">
+  <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMzLjMxNCAwIDYgMi42ODYgNiA2cy0yLjY4NiA2LTYgNi02LTIuNjg2LTYtNiAyLjY4Ni02IDYtNnoiIHN0cm9rZT0iIzVjNWM1YyIgc3Ryb2tlLW9wYWNpdHk9Ii4xIi8+PC9nPjwvc3ZnPg==')] opacity-20"></div>
+  
+  <div className="relative max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-24">
+    <div className="text-center">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white dark:text-gray-100 mb-6">
+        BinaryDB
+      </h1>
+      <p className="text-lg sm:text-xl text-gray-200 dark:text-gray-300 max-w-2xl mx-auto mb-8">
+        A lightweight, embeddable key-value database for Python with atomic disk persistence and transaction support
+      </p>
+      
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <a 
+          href="/quickstart" 
+          className="inline-flex items-center px-6 py-3 bg-[#5c5c5c] hover:bg-[#4a4a4a] text-white font-semibold rounded-lg transition-colors duration-200 no-underline"
+        >
+          Get Started
+          <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <a 
+          href="/api/database" 
+          className="inline-flex items-center px-6 py-3 bg-white/10 hover:bg-white/20 dark:bg-white/5 dark:hover:bg-white/10 border border-white/30 dark:border-white/20 text-white font-semibold rounded-lg transition-colors duration-200 no-underline"
+        >
+          API Reference
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3 text-center">
+    Quick start
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8 text-center max-w-2xl mx-auto">
+    Get up and running with BinaryDB in three simple steps
+  </p>
+  
+  <Steps>
+    <Step title="Install BinaryDB">
+      Copy the `binarydb` package to your project or install from source:
+      
+      ```bash
+      git clone https://github.com/Raul-Novo/BinaryDB.git
+      cd BinaryDB
+      ```
+    </Step>
+    
+    <Step title="Create a database">
+      Import and initialize a new database instance:
+      
+      ```python
+      from binarydb.database import Database
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+      db = Database("./data/mydb")
+      db.load()  # Load existing data if available
+      ```
+    </Step>
+    
+    <Step title="Store and retrieve data">
+      Use the simple API to manage your data:
+      
+      ```python
+      # Store data
+      db.set("user:1", {"name": "Ana", "age": 30})
+      
+      # Retrieve data
+      user = db.get("user:1")
+      print(user)  # {'name': 'Ana', 'age': 30}
+      
+      # Persist to disk
+      db.commit()
+      db.close()
+      ```
+    </Step>
+  </Steps>
+</div>
 
-## Make it yours
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3 text-center">
+    Key features
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8 text-center">
+    Everything you need for simple, reliable data persistence
+  </p>
+  
+  <CardGroup cols={2}>
+    <Card title="In-memory storage" icon="bolt" href="/concepts/database-operations">
+      Fast key-value operations with all data stored in memory for instant access
+    </Card>
+    <Card title="Atomic persistence" icon="shield-check" href="/concepts/persistence">
+      Safe disk writes using atomic file replacement to prevent corruption
+    </Card>
+    <Card title="Transaction support" icon="arrows-rotate" href="/concepts/transactions">
+      Begin, rollback, and commit transactions to maintain data consistency
+    </Card>
+    <Card title="Simple API" icon="code" href="/api/database">
+      Intuitive methods for common operations: set, get, delete, update
+    </Card>
+  </CardGroup>
+</div>
 
-Design a docs site that looks great and empowers your users.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+    Explore the documentation
+  </h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">
+    Learn how to use BinaryDB effectively in your projects
+  </p>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <a href="/concepts/database-operations" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#5c5c5c] dark:hover:border-[#5c5c5c] overflow-hidden transition-colors duration-200 no-underline bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Database operations</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Master CRUD operations and data manipulation with the Database class</p>
+        <div className="flex items-center text-sm text-gray-500 dark:text-gray-500 group-hover:text-[#5c5c5c] dark:group-hover:text-[#c0c0c0] transition-colors">
+          Learn more
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    
+    <a href="/concepts/transactions" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#5c5c5c] dark:hover:border-[#5c5c5c] overflow-hidden transition-colors duration-200 no-underline bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Transactions</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Ensure data integrity with transaction snapshots and rollback capabilities</p>
+        <div className="flex items-center text-sm text-gray-500 dark:text-gray-500 group-hover:text-[#5c5c5c] dark:group-hover:text-[#c0c0c0] transition-colors">
+          Learn more
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    
+    <a href="/guides/security" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#5c5c5c] dark:hover:border-[#5c5c5c] overflow-hidden transition-colors duration-200 no-underline bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Security considerations</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Understand pickle security and best practices for safe database usage</p>
+        <div className="flex items-center text-sm text-gray-500 dark:text-gray-500 group-hover:text-[#5c5c5c] dark:group-hover:text-[#c0c0c0] transition-colors">
+          Learn more
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+    
+    <a href="/guides/best-practices" className="group block rounded-2xl border border-gray-200 dark:border-[#27272a] hover:border-[#5c5c5c] dark:hover:border-[#5c5c5c] overflow-hidden transition-colors duration-200 no-underline bg-white dark:bg-[#1a1d27]">
+      <div className="p-6">
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-2">Best practices</h3>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Performance tips, error handling patterns, and production deployment advice</p>
+        <div className="flex items-center text-sm text-gray-500 dark:text-gray-500 group-hover:text-[#5c5c5c] dark:group-hover:text-[#c0c0c0] transition-colors">
+          Learn more
+          <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
 
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="rounded-2xl border border-gray-200 dark:border-[#27272a] bg-gradient-to-br from-gray-50 to-white dark:from-[#1a1d27] dark:to-[#0f1117] p-8 sm:p-12 text-center">
+    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+      Ready to get started?
+    </h2>
+    <p className="text-base text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
+      BinaryDB is perfect for small to medium datasets where simplicity and reliability matter more than maximum performance
+    </p>
+    <a 
+      href="/quickstart" 
+      className="inline-flex items-center px-6 py-3 bg-[#5c5c5c] hover:bg-[#4a4a4a] text-white font-semibold rounded-lg transition-colors duration-200 no-underline"
+    >
+      Start building with BinaryDB
+      <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg>
+    </a>
+  </div>
+</div>
