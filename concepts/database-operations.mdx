@@ -37,7 +37,7 @@ def _validate_key(self, key: str) -> None:
 Insert or overwrite a record in the database.
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 
 db = Database("mydata.pkl")
 
@@ -325,7 +325,7 @@ def __contains__(self, key: str) -> bool:
 ## Complete Example
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import KeyValidationError, RecordTypeError
 
 # Create and initialize database

@@ -30,7 +30,7 @@ class DatabaseError(Exception):
 Catch this to handle any BinaryDB error:
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import DatabaseError
 
 db = Database("mydata.pkl")
@@ -67,7 +67,7 @@ class DatabaseIOError(DatabaseError):
 ### Example Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import DatabaseIOError
 
 db = Database("/read-only/path/mydata.pkl")
@@ -135,7 +135,7 @@ class DatabaseCorruptedError(DatabaseError):
 ### Example Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import DatabaseCorruptedError
 import shutil
 from pathlib import Path
@@ -208,7 +208,7 @@ Called by all key-based operations:
 ### Example Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import KeyValidationError
 
 db = Database("mydata.pkl")
@@ -281,7 +281,7 @@ class RecordTypeError(DatabaseError):
 ### Example Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import RecordTypeError
 
 db = Database("mydata.pkl")
@@ -368,7 +368,7 @@ class TransactionError(DatabaseError):
 ### Example Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import TransactionError
 
 db = Database("mydata.pkl")
@@ -459,7 +459,7 @@ class ConcurrencyError(DatabaseError):
 
 ```python
 # Hypothetical future implementation
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import ConcurrencyError
 
 db = Database("mydata.pkl")
@@ -474,7 +474,7 @@ except ConcurrencyError as e:
 ## Comprehensive Error Handling Example
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import (
     DatabaseError,
     DatabaseIOError,

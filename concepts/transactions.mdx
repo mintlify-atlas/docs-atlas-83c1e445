@@ -67,7 +67,7 @@ def begin(self) -> None:
 **Basic Usage:**
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 
 db = Database("mydata.pkl")
 db.load()
@@ -195,7 +195,7 @@ print(db.exists("product:2"))  # False - product:2 was never committed
 ### Scenario 1: Successful Transaction
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 
 db = Database("bank.pkl")
 db.load()
@@ -234,7 +234,7 @@ except Exception as e:
 ### Scenario 2: Rollback on Validation Error
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import KeyValidationError
 
 def create_user_with_preferences(db, user_id, name, preferences):
@@ -415,7 +415,7 @@ _tx_snapshot = None
 ## Complete Transaction Example
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import TransactionError, KeyValidationError
 import logging
 

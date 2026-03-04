@@ -119,7 +119,7 @@ After commit:
 ### Basic Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 
 db = Database("mydata.pkl")
 
@@ -164,7 +164,7 @@ db.commit()  # No-op again, _dirty is False
 Disk write failures raise `DatabaseIOError`:
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import DatabaseIOError
 
 db = Database("/read-only-path/mydata.pkl")
@@ -222,7 +222,7 @@ def load(self) -> None:
 ### Basic Usage
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 
 db = Database("mydata.pkl")
 db.load()  # Load existing data from disk
@@ -264,7 +264,7 @@ print(db.exists("key3"))  # False - lost!
 If the file cannot be deserialized, `DatabaseCorruptedError` is raised:
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import DatabaseCorruptedError
 
 db = Database("corrupted.pkl")
@@ -396,7 +396,7 @@ except DatabaseError as e:
 ## Complete Persistence Example
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 from binarydb.errors import DatabaseIOError, DatabaseCorruptedError
 import logging
 

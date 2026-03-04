@@ -35,7 +35,7 @@ Base exception for all database-related errors. Use this to catch any error from
 ### Example
 
 ```python
-from binarydb import Database, DatabaseError
+from binarydb.database import Database, DatabaseError
 
 db = Database("data")
 
@@ -49,7 +49,7 @@ except DatabaseError as e:
 **Catching all database errors:**
 
 ```python
-from binarydb import Database, DatabaseError
+from binarydb.database import Database, DatabaseError
 
 db = Database("app")
 db.load()
@@ -81,7 +81,7 @@ Raised when disk I/O operations fail during commit or load operations.
 ### Example
 
 ```python
-from binarydb import Database, DatabaseIOError
+from binarydb.database import Database, DatabaseIOError
 
 db = Database("/readonly/path/data")
 db.set("key", "value")
@@ -97,7 +97,7 @@ except DatabaseIOError as e:
 
 ```python
 import time
-from binarydb import Database, DatabaseIOError
+from binarydb.database import Database, DatabaseIOError
 
 db = Database("data")
 db.set("important", "value")
@@ -134,7 +134,7 @@ Raised when the database file format is invalid or corrupted.
 ### Example
 
 ```python
-from binarydb import Database, DatabaseCorruptedError
+from binarydb.database import Database, DatabaseCorruptedError
 
 db = Database("data")
 
@@ -152,7 +152,7 @@ except DatabaseCorruptedError as e:
 ```python
 import shutil
 from pathlib import Path
-from binarydb import Database, DatabaseCorruptedError
+from binarydb.database import Database, DatabaseCorruptedError
 
 db_path = "data"
 backup_path = "data.backup"
@@ -192,7 +192,7 @@ Raised when a database key is invalid.
 ### Example
 
 ```python
-from binarydb import Database, KeyValidationError
+from binarydb.database import Database, KeyValidationError
 
 db = Database("data")
 
@@ -212,7 +212,7 @@ except KeyValidationError as e:
 **Validating keys before use:**
 
 ```python
-from binarydb import Database, KeyValidationError
+from binarydb.database import Database, KeyValidationError
 
 def safe_set(db, key, value):
     """Safely set a value with key validation."""
@@ -244,7 +244,7 @@ Raised when a stored record has an unexpected type.
 ### Example
 
 ```python
-from binarydb import Database, RecordTypeError
+from binarydb.database import Database, RecordTypeError
 
 db = Database("data")
 
@@ -263,7 +263,7 @@ except RecordTypeError as e:
 **Type-safe update helper:**
 
 ```python
-from binarydb import Database, RecordTypeError
+from binarydb.database import Database, RecordTypeError
 
 def safe_update(db, key, changes):
     """Update a record if it's a dict, otherwise set it."""
@@ -298,7 +298,7 @@ Raised on invalid transaction operations.
 ### Example
 
 ```python
-from binarydb import Database, TransactionError
+from binarydb.database import Database, TransactionError
 
 db = Database("data")
 
@@ -321,7 +321,7 @@ finally:
 **Safe transaction wrapper:**
 
 ```python
-from binarydb import Database, TransactionError
+from binarydb.database import Database, TransactionError
 from contextlib import contextmanager
 
 @contextmanager
@@ -368,7 +368,7 @@ Currently defined but not actively used in the implementation. Reserved for futu
 ### Example
 
 ```python
-from binarydb import Database, ConcurrencyError
+from binarydb.database import Database, ConcurrencyError
 
 # Future use case:
 try:
@@ -391,8 +391,8 @@ except ConcurrencyError as e:
 Catch specific exceptions when you need different handling for different errors:
 
 ```python
-from binarydb import (
-    Database,
+from binarydb.database import Database
+from binarydb.errors import (
     DatabaseIOError,
     DatabaseCorruptedError,
     KeyValidationError,
@@ -427,7 +427,7 @@ except TransactionError as e:
 For general error handling, catch `DatabaseError`:
 
 ```python
-from binarydb import Database, DatabaseError
+from binarydb.database import Database, DatabaseError
 
 db = Database("data")
 
@@ -445,7 +445,7 @@ except DatabaseError as e:
 Always close the database, even if errors occur:
 
 ```python
-from binarydb import Database, DatabaseError
+from binarydb.database import Database, DatabaseError
 
 db = Database("data")
 try:
@@ -463,7 +463,7 @@ finally:
 Prevent errors by validating input before operations:
 
 ```python
-from binarydb import Database
+from binarydb.database import Database
 
 def add_user(db, user_id, user_data):
     """Add user with validation."""
