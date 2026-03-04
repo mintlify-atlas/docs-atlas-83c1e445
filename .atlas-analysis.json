@@ -1,0 +1,74 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "BinaryDB",
+  "projectDescription": "A simple in-memory key-value database with persistent binary storage using Python pickle",
+  "theme": "mint",
+  "primaryColor": "#5c5c5c",
+  "lightColor": "#2e2e2e",
+  "darkColor": "#c0c0c0",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Core Concepts",
+        "pages": [
+          "concepts/database-operations",
+          "concepts/transactions",
+          "concepts/persistence",
+          "concepts/error-handling"
+        ]
+      },
+      {
+        "group": "API Reference",
+        "pages": [
+          "api/database",
+          "api/errors"
+        ]
+      },
+      {
+        "group": "Guides",
+        "pages": [
+          "guides/best-practices",
+          "guides/security",
+          "guides/contributing"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "In-memory key-value store with atomic disk persistence",
+    "Simple API with set, get, delete, and update operations",
+    "Basic transaction support with begin, rollback, and commit",
+    "Custom exception hierarchy for error handling",
+    "Pickle-based binary serialization"
+  ],
+  "publicApiSurface": [
+    "Database.__init__(path)",
+    "Database.set(key, value)",
+    "Database.get(key, default=None)",
+    "Database.delete(key)",
+    "Database.update(key, changes)",
+    "Database.exists(key)",
+    "Database.all()",
+    "Database.commit()",
+    "Database.load()",
+    "Database.begin()",
+    "Database.rollback()",
+    "Database.end()",
+    "Database.close()",
+    "DatabaseError",
+    "DatabaseIOError",
+    "DatabaseCorruptedError",
+    "KeyValidationError",
+    "RecordTypeError",
+    "TransactionError",
+    "ConcurrencyError"
+  ]
+}
